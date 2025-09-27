@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VNANO Tech - Python Programming Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #4338ca;
+            --accent: #ec4899;
+            --dark-primary: #1e1b4b;
+            --dark-secondary: #0f172a;
+            --success: #06b6d4;
+            --glass-bg: rgba(0, 0, 0, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: rgba(0, 0, 0, 0.5);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 30%, #16213e 70%, #0f172a 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Dark animated background particles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 15% 40%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 50% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+            animation: darkFloat 25s ease-in-out infinite;
+            z-index: -2;
+        }
+
+        @keyframes darkFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.8; }
+            25% { transform: translateY(-40px) rotate(1deg); opacity: 1; }
+            50% { transform: translateY(-20px) rotate(-1deg); opacity: 0.9; }
+            75% { transform: translateY(20px) rotate(0.5deg); opacity: 1; }
+        }
+
+        /* Dark liquid glass container */
+        .glass-container {
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            box-shadow: 
+                0 12px 40px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                0 0 60px rgba(99, 102, 241, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(99, 102, 241, 0.1),
+                transparent
+            );
+            animation: darkShimmer 6s infinite;
+        }
+
+        @keyframes darkShimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .glass-container::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                rgba(99, 102, 241, 0.1), 
+                rgba(236, 72, 153, 0.1), 
+                rgba(6, 182, 212, 0.1),
+                rgba(139, 92, 246, 0.1)
+            );
+            border-radius: 30px;
+            z-index: -1;
+            animation: borderGlow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes borderGlow {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.8; }
+        }
+        
+        .hero-section {
+            background: transparent;
+            color: #f1f5f9;
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section .glass-container {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.8),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+        
+        .feature-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 24px;
+            overflow: hidden;
+            height: 100%;
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 
+                0 12px 40px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            background: rgba(0, 0, 0, 0.6);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 
+                0 25px 80px rgba(0, 0, 0, 0.6),
+                0 0 40px rgba(99, 102, 241, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+        
+        .feature-icon {
+            font-size: 4rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent), var(--success));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.4));
+            transition: all 0.4s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.2) rotateY(360deg);
+            filter: drop-shadow(0 0 30px rgba(99, 102, 241, 0.8));
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, 
+                rgba(99, 102, 241, 0.8), 
+                rgba(67, 56, 202, 0.8),
+                rgba(236, 72, 153, 0.6)
+            );
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 18px 40px;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 10px 30px rgba(99, 102, 241, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            color: white;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.3), 
+                transparent
+            );
+            transition: left 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                0 20px 50px rgba(99, 102, 241, 0.6),
+                0 0 40px rgba(236, 72, 153, 0.4);
+            background: linear-gradient(135deg, 
+                rgba(99, 102, 241, 1), 
+                rgba(67, 56, 202, 1),
+                rgba(236, 72, 153, 0.8)
+            );
+            color: white;
+        }
+
+        .btn-outline-light {
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            color: #f1f5f9;
+            transition: all 0.4s ease;
+            padding: 18px 40px;
+            font-weight: 600;
+        }
+
+        .btn-outline-light:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(99, 102, 241, 0.5);
+            transform: translateY(-3px);
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 80px;
+            text-align: center;
+        }
+
+        .section-title h2 {
+            background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 50%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 30px rgba(241, 245, 249, 0.3));
+            font-size: 3rem;
+            font-weight: 900;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--accent), var(--primary), var(--success));
+            border-radius: 2px;
+            box-shadow: 0 0 30px rgba(236, 72, 153, 0.6);
+        }
+        
+        .testimonial-card {
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 
+                0 15px 50px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            color: #e2e8f0;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-15px) rotateX(8deg);
+            background: rgba(0, 0, 0, 0.7);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 
+                0 25px 80px rgba(0, 0, 0, 0.6),
+                0 0 40px rgba(99, 102, 241, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        
+        .age-badge {
+            background: linear-gradient(135deg, 
+                rgba(236, 72, 153, 0.9), 
+                rgba(99, 102, 241, 0.8)
+            );
+            backdrop-filter: blur(15px);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 
+                0 8px 25px rgba(236, 72, 153, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+        
+        .counter {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #f1f5f9, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 25px rgba(99, 102, 241, 0.4));
+        }
+        
+        .stats-section {
+            background: transparent;
+            padding: 100px 0;
+        }
+
+        .stats-section .glass-container {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .register-section {
+            padding: 120px 0;
+            background: transparent;
+        }
+        
+        .form-container {
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 60px;
+            box-shadow: 
+                0 20px 80px rgba(0, 0, 0, 0.8),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            color: #f1f5f9;
+        }
+        
+        .pulse {
+            animation: darkPulse 2.5s infinite;
+        }
+        
+        @keyframes darkPulse {
+            0% { 
+                transform: scale(1); 
+                box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.8); 
+            }
+            70% { 
+                transform: scale(1.05); 
+                box-shadow: 0 0 0 15px rgba(99, 102, 241, 0); 
+            }
+            100% { 
+                transform: scale(1); 
+                box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); 
+            }
+        }
+        
+        .floating {
+            animation: darkFloating 5s ease-in-out infinite;
+        }
+        
+        @keyframes darkFloating {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-35px) rotate(3deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        .navbar {
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            background: rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .navbar-brand {
+            color: #f1f5f9 !important;
+            font-weight: 900;
+            font-size: 1.6rem;
+            text-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+        }
+        
+        .nav-link {
+            font-weight: 600;
+            margin: 0 20px;
+            position: relative;
+            color: rgba(241, 245, 249, 0.9) !important;
+            transition: all 0.4s ease;
+            border: none !important;
+            background: none !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            transition: width 0.4s ease;
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.6);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+            text-shadow: 0 0 15px rgba(99, 102, 241, 0.8);
+            transform: translateY(-2px);
+        }
+        
+        .footer {
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            background: rgba(0, 0, 0, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+            padding: 80px 0 40px;
+        }
+        
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            backdrop-filter: blur(15px);
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 12px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+        
+        .social-icon:hover {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            transform: translateY(-8px) scale(1.15);
+            box-shadow: 
+                0 15px 35px rgba(99, 102, 241, 0.4),
+                0 0 30px rgba(236, 72, 153, 0.3);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .dark-mode-toggle {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            background: rgba(99, 102, 241, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            cursor: pointer;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.6),
+                0 0 20px rgba(99, 102, 241, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .dark-mode-toggle:hover {
+            transform: rotate(180deg) scale(1.1);
+            background: rgba(236, 72, 153, 0.9);
+            box-shadow: 
+                0 15px 50px rgba(0, 0, 0, 0.8),
+                0 0 40px rgba(236, 72, 153, 0.6);
+        }
+        
+        .dark-mode-toggle i {
+            font-size: 1.4rem;
+        }
+
+        /* Enhanced text styling */
+        .hero-title {
+            background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 30%, #94a3b8 70%, #64748b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 40px rgba(241, 245, 249, 0.4));
+            font-size: 3.8rem;
+            font-weight: 900;
+        }
+
+        .lead {
+            color: rgba(203, 213, 225, 0.9);
+            text-shadow: 0 0 25px rgba(203, 213, 225, 0.3);
+            font-size: 1.4rem;
+        }
+
+        /* Input styling */
+        .form-control {
+            backdrop-filter: blur(15px);
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 18px;
+            color: #f1f5f9;
+            padding: 15px 22px;
+            font-size: 1.1rem;
+        }
+
+        .form-control::placeholder {
+            color: rgba(203, 213, 225, 0.6);
+        }
+
+        .form-control:focus {
+            background: rgba(0, 0, 0, 0.6);
+            border-color: var(--primary);
+            box-shadow: 
+                0 0 0 0.25rem rgba(99, 102, 241, 0.25),
+                0 0 20px rgba(99, 102, 241, 0.3);
+            color: white;
+        }
+
+        /* Floating elements */
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            animation: darkFloatingElements 30s infinite ease-in-out;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 150px;
+            height: 150px;
+            top: 8%;
+            left: 3%;
+            animation-delay: 0s;
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.2);
+        }
+
+        .floating-element:nth-child(2) {
+            width: 100px;
+            height: 100px;
+            top: 25%;
+            right: 8%;
+            animation-delay: 10s;
+            box-shadow: 0 0 30px rgba(236, 72, 153, 0.2);
+        }
+
+        .floating-element:nth-child(3) {
+            width: 120px;
+            height: 120px;
+            bottom: 15%;
+            left: 12%;
+            animation-delay: 20s;
+            box-shadow: 0 0 35px rgba(6, 182, 212, 0.2);
+        }
+
+        @keyframes darkFloatingElements {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg); 
+                opacity: 0.6; 
+            }
+            33% { 
+                transform: translateY(-60px) rotate(120deg); 
+                opacity: 0.8; 
+            }
+            66% { 
+                transform: translateY(30px) rotate(240deg); 
+                opacity: 0.7; 
+            }
+        }
+
+        /* Enhanced testimonial styling */
+        .testimonial-card h5 {
+            color: #f1f5f9;
+            font-weight: 700;
+        }
+
+        .testimonial-card .text-muted {
+            color: rgba(203, 213, 225, 0.8) !important;
+        }
+
+        /* Stats section enhancements */
+        .stats-section p {
+            color: rgba(203, 213, 225, 0.9);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Feature card text */
+        .feature-card h3 {
+            color: #f1f5f9;
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        .feature-card p {
+            color: rgba(203, 213, 225, 0.8);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* Enhanced navbar toggler for mobile */
+        .navbar-toggler {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 12px;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url('data:image/svg+xml;charset=utf8,%3Csvg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath stroke="rgba%28241, 245, 249, 0.9%29" stroke-width="2" stroke-linecap="round" stroke-miterlimit="10" d="M4 7h22M4 15h22M4 23h22"/%3E%3C/svg%3E');
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 100px 0;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .form-container {
+                padding: 40px 25px;
+            }
+
+            .floating-element {
+                display: none;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .counter {
+                font-size: 3rem;
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating elements -->
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+
+    <!-- Dark Mode Toggle Button -->
+    <button class="dark-mode-toggle" id="darkModeToggle" onclick="toggleDarkMode()">
+        <i class="fas fa-adjust"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-code me-2"></i>VNANO Tech
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <button class="nav-link btn btn-link text-decoration-none" onclick="scrollToSection('features')">Features</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link btn btn-link text-decoration-none" onclick="scrollToSection('testimonials')">Testimonials</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link btn btn-link text-decoration-none" onclick="scrollToSection('register')">Register</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link btn btn-link text-decoration-none" onclick="scrollToSection('contact')">Contact</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="glass-container p-5">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-5 mb-lg-0">
+                        <h1 class="hero-title display-4 fw-bold mb-4">Learn Python Programming with VNANO Tech</h1>
+                        <p class="lead mb-4">Join our exciting Python course designed for young minds aged 10-16. No prior experience needed!</p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <button class="btn btn-primary btn-lg fw-bold pulse" onclick="scrollToSection('register')">
+                                <i class="fas fa-rocket me-2"></i>Register Now
+                            </button>
+                            <button class="btn btn-outline-light btn-lg fw-bold" onclick="scrollToSection('features')">
+                                <i class="fas fa-star me-2"></i>Learn More
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 text-center">
+                        <div class="floating d-inline-block me-4">
+                            <i class="fas fa-laptop-code text-white" style="font-size: 8rem; filter: drop-shadow(0 0 40px rgba(99, 102, 241, 0.6));"></i>
+                        </div>
+                        <div class="floating d-inline-block">
+                            <!-- Python PNG Logo -->
+                            <img src="python logo.png"
+             alt="Python Logo"
+             width="200"
+             height="200"
+             style="filter: drop-shadow(0 0 40px rgba(99, 102, 241, 0.6)); vertical-align: middle;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container"> wwwwwww
+            <div class="glass-container p-5">
+                <div class="row text-center">
+                    <div class="col-md-3 mb-4 mb-md-0">
+                        <div class="counter">10+</div>
+                        <p class="fw-bold">Years Experience</p>
+                    </div>
+                    <div class="col-md-3 mb-4 mb-md-0">
+                        <div class="counter">5000+</div>
+                        <p class="fw-bold">Students Taught</p>
+                    </div>
+                    <div class="col-md-3 mb-4 mb-md-0">
+                        <div class="counter">98%</div>
+                        <p class="fw-bold">Success Rate</p>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="counter">24/7</div>
+                        <p class="fw-bold">Support Available</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="fw-bold">Why Choose Our Python Course?</h2>
+                <p class="text-white-50">Everything you need to start your programming journey</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card p-4 h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-baby"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3">Perfect for Ages 10-16</h3>
+                        <p>Our course is specially designed for young learners, making complex programming concepts easy to understand and fun to learn.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card p-4 h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3">Beginner Friendly</h3>
+                        <p>No prior coding experience needed. We start from the very basics and build up your skills step by step.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card p-4 h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3">100% Online Learning</h3>
+                        <p>Learn from home at your own pace with our interactive online platform and expert instructors.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card p-4 h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3">Advanced Concepts</h3>
+                        <p>From basics to advanced topics like functions, loops, and projects that challenge your mind.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card p-4 h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3">Community Support</h3>
+                        <p>Join a community of young coders and get help from instructors and fellow students anytime.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card p-4 h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3">Certificate of Completion</h3>
+                        <p>Earn a certificate that recognizes your achievement and showcases your new programming skills.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-5">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="fw-bold">What Our Students Say</h2>
+                <p class="text-white-50">Hear from our young programmers</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="rounded-circle text-white d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary), var(--accent));">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h5 class="fw-bold mb-0">Emma Johnson</h5>
+                                <p class="text-muted mb-0">Age 12</p>
+                            </div>
+                        </div>
+                        <p class="fst-italic">"I never thought I could learn coding! The instructors are amazing and make everything so fun. I built my first game in just 2 weeks!"</p>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="rounded-circle text-white d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--success), var(--primary));">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h5 class="fw-bold mb-0">Michael Chen</h5>
+                                <p class="text-muted mb-0">Age 14</p>
+                            </div>
+                        </div>
+                        <p class="fst-italic">"The course helped me understand how computers work. I'm already planning to learn more programming languages. VNANO Tech is the best!"</p>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="rounded-circle text-white d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: linear-gradient(135deg, #8b5cf6, var(--accent));">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h5 class="fw-bold mb-0">Sophia Williams</h5>
+                                <p class="text-muted mb-0">Age 11</p>
+                            </div>
+                        </div>
+                        <p class="fst-italic">"I love how the lessons are fun and interactive. I can't wait to finish the course and create more cool projects. The teachers are so patient!"</p>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="register" class="register-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="form-container">
+                        <div class="text-center mb-5">
+                            <div class="age-badge">Ages 10-16</div>
+                            <h2 class="fw-bold mb-3" style="color: #f1f5f9;">Join Our Python Programming Course</h2>
+                            <p class="text-white-50">Start your coding journey today with VNANO Tech</p>
+                        </div>
+                        
+                        <div class="d-flex justify-content-center mb-4">
+                            <div class="rounded-circle text-white d-flex align-items-center justify-content-center" style="width: 80px; height: 80px; backdrop-filter: blur(15px); background: linear-gradient(135deg, var(--success), var(--primary)); box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);">
+                                <i class="fas fa-code fa-2x"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mb-4">
+                            <p class="lead fw-bold mb-2" style="color: #f1f5f9;">Ready to become a coder?</p>
+                            <p class="text-white-50 mb-4">Fill out the registration form to join our course</p>
+                            
+                            <button class="btn btn-primary btn-lg w-100" onclick="window.open('https://lnkd.in/evyqAent', '_blank')">
+                                <i class="fas fa-user-plus me-2"></i>Register Now - Limited Spots Available
+                            </button>
+                        </div>
+                        
+                        <div class="mt-4 text-center">
+                            <p class="text-white-50">
+                                <i class="fas fa-clock me-2"></i>Course Duration: 8 Weeks
+                            </p>
+                            <p class="text-white-50">
+                                <i class="fas fa-calendar-alt me-2"></i>Flexible Scheduling
+                            </p>
+                            <p class="text-white-50">
+                                <i class="fas fa-globe me-2"></i>100% Online Learning
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4 class="fw-bold mb-4" style="color: #f1f5f9;">VNANO Tech</h4>
+                    <p class="text-white-50">Empowering young minds through innovative programming education since 2014.</p>
+                    <div class="mt-4">
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5 class="fw-bold mb-4" style="color: #f1f5f9;">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><button class="btn btn-link text-decoration-none text-white-50" onclick="scrollToSection('features')" style="border: none; background: none; padding: 0;">Features</button></li>
+                        <li class="mb-2"><button class="btn btn-link text-decoration-none text-white-50" onclick="scrollToSection('testimonials')" style="border: none; background: none; padding: 0;">Testimonials</button></li>
+                        <li class="mb-2"><button class="btn btn-link text-decoration-none text-white-50" onclick="scrollToSection('register')" style="border: none; background: none; padding: 0;">Register</button></li>
+                        <li class="mb-2"><button class="btn btn-link text-decoration-none text-white-50" style="border: none; background: none; padding: 0;">FAQ</button></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4 mb-md-0">
+                    <h5 class="fw-bold mb-4" style="color: #f1f5f9;">Contact Us</h5>
+                    <ul class="list-unstyled text-white-50">
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6b02050d042b1d050a05041f0e080345080406">[email&#160;protected]</a></li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</li>
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>Online Learning Platform</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h5 class="fw-bold mb-4" style="color: #f1f5f9;">Newsletter</h5>
+                    <p class="text-white-50 mb-3">Stay updated with our latest courses and news.</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="Your Email">
+                        <button class="btn btn-primary">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="text-center text-white-50">
+                <p>&copy; 2023 VNANO Tech. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add animation to elements when they come into view
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .testimonial-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Dark Mode Toggle Functionality (for even darker mode)
+        function toggleDarkMode() {
+            const body = document.body;
+            const toggleButton = document.getElementById('darkModeToggle');
+            const icon = toggleButton.querySelector('i');
+            
+            // Toggle ultra-dark mode
+            body.classList.toggle('ultra-dark');
+            
+            if (body.classList.contains('ultra-dark')) {
+                body.style.background = 'linear-gradient(135deg, #000000 0%, #0a0a0a 30%, #111111 70%, #000000 100%)';
+                icon.classList.remove('fa-adjust');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('ultraDark', 'enabled');
+            } else {
+                body.style.background = 'linear-gradient(135deg, #0f0f23 0%, #1a1a2e 30%, #16213e 70%, #0f172a 100%)';
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-adjust');
+                localStorage.setItem('ultraDark', 'disabled');
+            }
+        }
+
+        // Check for saved ultra-dark mode preference
+        document.addEventListener('DOMContentLoaded', function() {
+            const ultraDarkPreference = localStorage.getItem('ultraDark');
+            const toggleButton = document.getElementById('darkModeToggle');
+            const icon = toggleButton.querySelector('i');
+            
+            if (ultraDarkPreference === 'enabled') {
+                document.body.classList.add('ultra-dark');
+                document.body.style.background = 'linear-gradient(135deg, #000000 0%, #0a0a0a 30%, #111111 70%, #000000 100%)';
+                icon.classList.remove('fa-adjust');
+                icon.classList.add('fa-sun');
+            }
+        });
+
+        // Interactive hover effects for glass containers
+        document.querySelectorAll('.glass-container, .feature-card, .testimonial-card').forEach(container => {
+            container.addEventListener('mousemove', (e) => {
+                const rect = container.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 25;
+                const rotateY = (centerX - x) / 25;
+                
+                container.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            container.addEventListener('mouseleave', () => {
+                container.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+            });
+        });
+
+        // Enhanced particle system
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.style.position = 'fixed';
+            particle.style.width = Math.random() * 4 + 2 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.background = `rgba(${99 + Math.random() * 50}, ${102 + Math.random() * 50}, 241, ${Math.random() * 0.3 + 0.1})`;
+            particle.style.borderRadius = '50%';
+            particle.style.left = Math.random() * window.innerWidth + 'px';
+            particle.style.top = window.innerHeight + 'px';
+            particle.style.pointerEvents = 'none';
+            particle.style.zIndex = '-1';
+            
+            document.body.appendChild(particle);
+            
+            const animation = particle.animate([
+                { transform: 'translateY(0px)', opacity: 1 },
+                { transform: `translateY(-${window.innerHeight + 100}px)`, opacity: 0 }
+            ], {
+                duration: Math.random() * 3000 + 2000,
+                easing: 'linear'
+            });
+            
+            animation.onfinish = () => particle.remove();
+        }
+
+        // Create particles periodically
+        setInterval(createParticle, 300);
+    </script>
+</body>
+</html>
